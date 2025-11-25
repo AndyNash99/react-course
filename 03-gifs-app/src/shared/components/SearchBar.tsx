@@ -5,7 +5,7 @@ interface Props {
   onQuery: (query: string) => void;
 }
 
-export default function SearchBar({ placeholder = "Buscar", onQuery }: Props) {
+export default function SearchBar({ placeholder = "Buscar gif", onQuery }: Props) {
   const [query, setQuery] = useState("");
 
   useEffect(() => {

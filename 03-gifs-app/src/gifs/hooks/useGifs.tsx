@@ -5,7 +5,7 @@ import { getGifsByQuery } from '../actions/get-gifs-by-query.action';
 // const gifsCache: Record<string, Gif[]> = {};
 
 export default function useGifs() {
-  const [previousSearches, setPreviousSearches] = useState<string[]>([]);
+  const [previousTerms, setpreviousTerms] = useState<string[]>([]);
   const [gifs, setGifs] = useState<Gif[]>([]);
 
   const gifsCache = useRef<Record<string, Gif[]>>({});
@@ -15,28 +15,27 @@ export default function useGifs() {
       setGifs(gifsCache.current[term]);
       return;
     }
+
     const gifList = await getGifsByQuery(term);
     setGifs(gifList);
+    gifsCache.current[term] = gifList;
   };
 
   const handleSearch = async (query: string) => {
     const formattedQuery = query.toLowerCase().trim();
-    if (!formattedQuery || previousSearches.includes(formattedQuery)) {
+    if (!formattedQuery || previousTerms.includes(formattedQuery)) {
       return;
     }
-    const updatedPreviousSearches = [formattedQuery, ...previousSearches.slice(0, 7)]
-    setPreviousSearches(updatedPreviousSearches);
+    const updatedpreviousTerms = [formattedQuery, ...previousTerms.slice(0, 7)]
+    setpreviousTerms(updatedpreviousTerms);
 
     const gifList = await getGifsByQuery(query);
-
     setGifs(gifList);
-
     gifsCache.current[query] = gifList;
-    console.log(gifsCache);
   };
 
   return {
-    previousSearches,
+    previousTerms,
     gifs,
 
     handleTermClicked,

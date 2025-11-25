@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function useCounterSuper(initialValue: number = 10) {
+export default function useCounter(initialValue: number = 10) {
   const [counter, setCounter] = useState(initialValue);
 
   const handleAdd = () => {
@@ -12,7 +12,7 @@ export default function useCounterSuper(initialValue: number = 10) {
   }
 
   const handleReset = () => {
-    setCounter(5);
+    setCounter(initialValue);
   }
 
   return {

@@ -5,7 +5,7 @@ import GifList from './gifs/components/GifList'
 import useGifs from './gifs/hooks/useGifs'
 
 export default function GifsApp() {
-  const { previousSearches, gifs, handleTermClicked, handleSearch } = useGifs();
+  const { previousTerms, gifs, handleTermClicked, handleSearch } = useGifs();
 
   return (
     <>
@@ -19,7 +19,7 @@ export default function GifsApp() {
       />
 
       {/* Búsquedas previas */}
-      <PreviousSearches searches={previousSearches} onLabelClicked={handleTermClicked} />
+      <PreviousSearches searches={previousTerms} onLabelClicked={handleTermClicked} />
 
       {/* Gifs */}
       <GifList gifs={gifs} />
